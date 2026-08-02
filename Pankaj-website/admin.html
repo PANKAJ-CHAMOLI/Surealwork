@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel — Surealwork</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       PASSWORD GATE
+  ════════════════════════════════════════════════ -->
+  <div id="password-gate" role="main">
+    <div class="gate-card">
+      <div class="gate-logo">
+        <span class="gdot"></span>
+        Surealwork
+      </div>
+      <p class="gate-sub">Admin Panel · Restricted Access</p>
+
+      <p class="gate-label">Password</p>
+      <input
+        type="password"
+        id="gate-password"
+        class="gate-input"
+        placeholder="Enter admin password"
+        autocomplete="current-password"
+        aria-label="Admin password"
+      >
+      <button class="gate-btn" id="gate-submit">Unlock Admin Panel →</button>
+      <div class="gate-error" id="gate-error"></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       ADMIN APP (hidden until logged in)
+  ════════════════════════════════════════════════ -->
+  <div id="admin-app" role="application" aria-label="Surealwork Admin">
+
+    <!-- ── Top Bar ── -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <div class="admin-logo">
+          <span class="adot"></span>
+          Surealwork
+        </div>
+        <span class="admin-badge">Admin Panel</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="publish-status">
+          <span class="publish-dot"></span>
+          <span id="publish-status-text">Ready to publish</span>
+        </div>
+
+        <a href="index.html" target="_blank" class="btn-view-site" rel="noopener">
+          <span>👁</span> View Site
+        </a>
+
+        <button class="btn-publish" id="btn-publish" aria-label="Publish changes to public site">
+          <span>🚀</span> Publish
+        </button>
+
+        <button class="btn-logout" id="btn-logout" aria-label="Logout">Logout</button>
+      </div>
+    </header>
+
+    <!-- ── Body: Sidebar + Main ── -->
+    <div class="admin-body">
+
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" role="navigation" aria-label="Admin sections">
+        <p class="sidebar-section-label">Content</p>
+
+        <button class="sidebar-btn active" data-panel="videos" aria-selected="true">
+          <span class="icon">🎬</span> <span>Brand Videos</span>
+        </button>
+        <button class="sidebar-btn" data-panel="ugc" aria-selected="false">
+          <span class="icon">📱</span> <span>UGC Videos</span>
+        </button>
+        <button class="sidebar-btn" data-panel="hero" aria-selected="false">
+          <span class="icon">🖼️</span> <span>Hero Images</span>
+        </button>
+        <button class="sidebar-btn" data-panel="pricing" aria-selected="false">
+          <span class="icon">💰</span> <span>Pricing</span>
+        </button>
+        <button class="sidebar-btn" data-panel="contact" aria-selected="false">
+          <span class="icon">📞</span> <span>Contact</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-section-label">System</p>
+
+        <button class="sidebar-btn" data-panel="settings" aria-selected="false">
+          <span class="icon">⚙️</span> <span>Settings</span>
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+
+        <!-- ══════════════════════════════════════
+             UGC PANEL
+        ══════════════════════════════════════ -->
+        <section id="panel-ugc" class="admin-panel" aria-label="UGC management">
+          <div class="panel-header">
+            <h1 class="panel-title">📱 UGC Videos</h1>
+            <p class="panel-desc">
+              Manage short-form vertical videos (9:16) shown in the UGC section.
+              Add YouTube IDs and titles. Click <strong>Publish</strong> when done.
+            </p>
+          </div>
+
+          <div class="a-card">
+            <div class="a-card-head">
+              <div class="a-card-title">🎞️ UGC Video List</div>
+            </div>
+            <div class="a-card-body">
+              <div id="ugc-list" style="margin-bottom:16px"></div>
+
+              <div class="add-social-form">
+                <h4>➕ Add UGC Video</h4>
+                <div class="add-video-row">
+                  <div class="a-form-group">
+                    <label class="a-label">YouTube URL or ID</label>
+                    <input class="a-input" id="ugc-input-url" placeholder="YouTube URL or 11-char ID" autocomplete="off">
+                  </div>
+                  <div class="a-form-group">
+                    <label class="a-label">Title</label>
+                    <input class="a-input" id="ugc-input-title" placeholder="e.g. UGC - Brand Drop" autocomplete="off">
+                  </div>
+                  <div class="a-form-group">
+                    <label class="a-label">Tools / Subtext</label>
+                    <input class="a-input" id="ugc-input-subtext" placeholder="e.g. Kling 3.0 + ElevenLabs" autocomplete="off">
+                  </div>
+                  <button class="btn-sm btn-accent" id="btn-add-ugc" style="margin-top:18px;flex-shrink:0">Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             HERO PANEL
+        ══════════════════════════════════════ -->
+        <section id="panel-hero" class="admin-panel" aria-label="Hero management">
+          <div class="panel-header">
+            <h1 class="panel-title">🖼️ Hero Images</h1>
+            <p class="panel-desc">
+              Manage the infinite scrolling images shown in the hero section. 
+              Add or remove image URLs. Click <strong>Publish</strong> when done.
+            </p>
+          </div>
+
+          <div class="a-card">
+            <div class="a-card-head">
+              <div class="a-card-title">✨ Hero Carousel Images</div>
+            </div>
+            <div class="a-card-body">
+              <div id="hero-images-list" style="margin-bottom:16px"></div>
+              
+              <div class="add-social-form">
+                <h4>➕ Add New Image</h4>
+                <div class="a-form-row">
+                  <div class="a-form-group">
+                    <label class="a-label">Image URL</label>
+                    <input type="url" id="hero-image-input" class="a-input" placeholder="https://unsplash.com/...">
+                  </div>
+                  <button class="btn-sm btn-accent" id="btn-add-hero-image" style="margin-top:20px; align-self:flex-start;">
+                    Add Image
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             VIDEOS PANEL
+        ══════════════════════════════════════ -->
+        <section id="panel-videos" class="admin-panel active" aria-label="Video management">
+          <div class="panel-header">
+            <h1 class="panel-title">🎬 Video Channels</h1>
+            <p class="panel-desc">
+              Manage video channels and their YouTube embeds. Add or remove videos per channel,
+              or create new channels. Click <strong>Publish</strong> when done.
+            </p>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+            <button class="btn-sm btn-accent" id="btn-add-channel" style="font-size:13px;padding:10px 20px;border-radius:var(--r-full)">
+              ➕ Add New Channel
+            </button>
+          </div>
+
+          <div id="channels-container"></div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             PRICING PANEL
+        ══════════════════════════════════════ -->
+        <section id="panel-pricing" class="admin-panel" aria-label="Pricing management">
+          <div class="panel-header">
+            <h1 class="panel-title">💰 Pricing Section</h1>
+            <p class="panel-desc">
+              Toggle the pricing section visibility on your public website,
+              and edit plan details. Click <strong>Publish</strong> to apply changes.
+            </p>
+          </div>
+
+          <!-- Visibility Toggle -->
+          <div class="pricing-toggle-row">
+            <div class="pricing-toggle-info">
+              <h3>Show Pricing on Website</h3>
+              <p id="pricing-toggle-label">Pricing section is VISIBLE on public site</p>
+            </div>
+            <label class="toggle-switch" aria-label="Toggle pricing visibility">
+              <input type="checkbox" id="pricing-toggle" checked>
+              <div class="toggle-track">
+                <div class="toggle-thumb"></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Plans Editor -->
+          <div class="a-card">
+            <div class="a-card-head">
+              <div class="a-card-title">📋 Pricing Plans</div>
+              <span style="font-size:12px;color:var(--text3)">Edit name, price, features, CTA</span>
+            </div>
+            <div class="a-card-body">
+              <div id="pricing-plans-editor"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             CONTACT PANEL
+        ══════════════════════════════════════ -->
+        <section id="panel-contact" class="admin-panel" aria-label="Contact management">
+          <div class="panel-header">
+            <h1 class="panel-title">📞 Contact Information</h1>
+            <p class="panel-desc">
+              Update the contact details shown on your public website. All changes appear
+              live after you click <strong>Publish</strong>.
+            </p>
+          </div>
+
+          <!-- Core Contact Fields -->
+          <div class="contact-fields-card">
+            <h3>📧 Primary Contact</h3>
+            <div class="a-form-row">
+              <div class="a-form-group">
+                <label class="a-label" for="contact-email-input">Email Address</label>
+                <input type="email" id="contact-email-input" class="a-input"
+                  placeholder="hello@yourstudio.com" autocomplete="email">
+              </div>
+              <div class="a-form-group">
+                <label class="a-label" for="contact-wa-input">WhatsApp Number</label>
+                <input type="tel" id="contact-wa-input" class="a-input"
+                  placeholder="+91 98765 43210" autocomplete="tel">
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="contact-fields-card">
+            <h3>🔗 Social Media Links</h3>
+            <div id="social-list" style="margin-bottom:16px"></div>
+
+            <!-- Add Social Form -->
+            <div class="add-social-form">
+              <h4>➕ Add New Social Platform</h4>
+              <div class="a-form-row" style="margin-bottom:12px">
+                <div class="a-form-group">
+                  <label class="a-label">Platform Name</label>
+                  <input type="text" id="social-platform-input" class="a-input"
+                    placeholder="e.g. Behance, Dribbble, TikTok">
+                </div>
+                <div class="a-form-group">
+                  <label class="a-label">Icon</label>
+                  <select id="social-icon-select" class="a-select">
+                    <option value="instagram">📸 Instagram</option>
+                    <option value="youtube">▶️ YouTube</option>
+                    <option value="linkedin">💼 LinkedIn</option>
+                    <option value="twitter">🐦 Twitter / X</option>
+                    <option value="facebook">📘 Facebook</option>
+                    <option value="tiktok">🎵 TikTok</option>
+                    <option value="pinterest">📌 Pinterest</option>
+                    <option value="discord">💬 Discord</option>
+                    <option value="link">🔗 Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="a-form-group">
+                <label class="a-label">Full URL</label>
+                <input type="url" id="social-url-input" class="a-input"
+                  placeholder="https://instagram.com/yourstudio">
+              </div>
+              <button class="btn-sm btn-accent btn-full" id="btn-add-social" style="border-radius:var(--r-full)">
+                ➕ Add Platform
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             SETTINGS PANEL
+        ══════════════════════════════════════ -->
+        <section id="panel-settings" class="admin-panel" aria-label="Settings">
+          <div class="panel-header">
+            <h1 class="panel-title">⚙️ Settings</h1>
+            <p class="panel-desc">
+              Manage admin access and site preferences.
+            </p>
+          </div>
+
+          <!-- Change Password -->
+          <div class="settings-card">
+            <h3>🔒 Change Admin Password</h3>
+            <p>Update the password required to access this admin panel. Must be at least 4 characters.</p>
+            <div style="display:flex;gap:12px;align-items:flex-end;max-width:480px">
+              <div class="a-form-group" style="flex:1;margin:0">
+                <label class="a-label" for="admin-pw-input">New Password</label>
+                <input type="password" id="admin-pw-input" class="a-input"
+                  placeholder="Enter new password" autocomplete="new-password">
+              </div>
+              <button class="btn-sm btn-accent" id="btn-save-pw" style="margin-bottom:1px;padding:11px 18px">
+                Save Password
+              </button>
+            </div>
+            <p style="margin-top:12px;font-size:12px;color:var(--text3)">
+              ⚠️ Remember to click <strong style="color:var(--text2)">Publish</strong> after saving to persist the new password.
+            </p>
+          </div>
+
+          <!-- Reset -->
+          <div class="settings-card" style="border-color:rgba(255,77,77,0.2)">
+            <h3 style="color:var(--danger)">⚠️ Reset to Defaults</h3>
+            <p>
+              This will reset all videos, pricing plans, and contact info back to the
+              factory defaults. <strong style="color:var(--text1)">This action cannot be undone.</strong>
+            </p>
+            <button class="btn-sm btn-danger" id="btn-reset-defaults" style="padding:10px 20px;border-radius:var(--r-full)">
+              🗑 Reset All Content
+            </button>
+          </div>
+
+          <!-- How to Use -->
+          <div class="settings-card" style="border-color:rgba(201,255,71,0.12)">
+            <h3>📖 How to Use This Admin Panel</h3>
+            <p>Quick reference guide for managing your website.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-size:18px">🎬</span>
+                <div>
+                  <strong style="font-size:13px">Videos</strong>
+                  <p style="font-size:13px;color:var(--text2);margin-top:2px">
+                    Add or remove channels and YouTube videos. Paste a YouTube URL or 11-character video ID.
+                  </p>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-size:18px">💰</span>
+                <div>
+                  <strong style="font-size:13px">Pricing</strong>
+                  <p style="font-size:13px;color:var(--text2);margin-top:2px">
+                    Toggle the pricing section visibility and edit plan details directly in the fields.
+                  </p>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-size:18px">📞</span>
+                <div>
+                  <strong style="font-size:13px">Contact</strong>
+                  <p style="font-size:13px;color:var(--text2);margin-top:2px">
+                    Update your email, WhatsApp, and social media links shown on the public site.
+                  </p>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="font-size:18px">🚀</span>
+                <div>
+                  <strong style="font-size:13px">Publish</strong>
+                  <p style="font-size:13px;color:var(--text2);margin-top:2px">
+                    Click <strong style="color:var(--accent)">Publish</strong> in the top bar to save all changes.
+                    The public site updates instantly with your latest content.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       CONFIRM MODAL
+  ════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-label="Confirm action">
+    <div class="modal-box">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <p id="confirm-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn-outline" style="border:1px solid var(--border2)">Cancel</button>
+        <button id="confirm-ok"     class="btn-danger"  style="padding:12px">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
